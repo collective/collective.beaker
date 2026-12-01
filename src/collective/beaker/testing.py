@@ -1,14 +1,18 @@
 from App.config import getConfiguration
 from collective.beaker.interfaces import ISession
+from plone.app.testing import FunctionalTesting
+from plone.app.testing import IntegrationTesting
+from plone.app.testing import PLONE_FIXTURE
+from plone.app.testing import PloneSandboxLayer
 from zope.component import adapter
 from zope.interface import implementer
-from zope.interface import implements
 from zope.publisher.interfaces import IRequest
 
+import collective.beaker
 import datetime
 
 
-class BeakerConfigLayer(object):
+class BeakerConfigLayer:
     """This layer sets up beaker configuration as if it had been present
     in zope.conf. The configuration data is held in self.zconfigData
     """
@@ -60,37 +64,64 @@ class TestSession(dict):
     def __getitem__(self, key):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).__getitem__(key)
+        return super().__getitem__(key)
 
     def __contains__(self, key):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).__contains__(key)
+        return super().__contains__(key)
 
     def get(self, key, default=None):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).get(key, default)
+        return super().get(key, default)
 
     def __setitem__(self, key, value):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        super(TestSession, self).__setitem__(key, value)
+        super().__setitem__(key, value)
 
     def setdefault(self, key, value):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).setdefault(key, value)
+        return super().setdefault(key, value)
 
     def __delitem__(self, key):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        super(TestSession, self).__delitem__(key)
+        super().__delitem__(key)
 
 
 @implementer(ISession)
 @adapter(IRequest)
 def testingSession(request):
-    return request._environ.setdefault(
-        "collective.beaker.testing.session", TestSession()
-    )
+    if hasattr(request, "environ"):
+        # TestRequest
+        return request.environ.setdefault(
+            "collective.beaker.testing.session", TestSession()
+        )
+    elif hasattr(request, "_environ"):
+        # HTTPRequest
+        return request._environ.setdefault(
+            "collective.beaker.testing.session", TestSession()
+        )
+
+
+class CollectiveBeakerLayer(PloneSandboxLayer):
+
+    defaultBases = (PLONE_FIXTURE,)
+
+    def setUpZope(self, app, configurationContext):
+        BeakerConfigLayer.setUp()
+        self.loadZCML(package=collective.beaker, name="testing.zcml")
+
+
+BEAKER_FIXTURE = CollectiveBeakerLayer()
+BEAKER_INTEGRATION_TESTING = IntegrationTesting(
+    bases=(BEAKER_FIXTURE,),
+    name="CollectiveBeakerLayer:Integration",
+)
+BEAKER_FUNCTIONAL_TESTING = FunctionalTesting(
+    bases=(BEAKER_FIXTURE,),
+    name="CollectiveBeakerLayer:Functional",
+)

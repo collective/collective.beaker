@@ -1,7 +1,7 @@
 Changelog for collective.beaker
 ===============================
 
-1.0b4 (unreleased)
+2.0.0 (unreleased)
 ------------------
 
 - Try to avoid an error when connection with external backend is broken (e.g. memcached)
@@ -21,6 +21,16 @@ Changelog for collective.beaker
 
 - Translate HttpOnly cookie flag to correct spelling for Zope.
   [davisagli]
+
+- Add Plone 6 / Python 3 compatibility, drop Plone 4 & 5 / Python 2.
+  [laulaz]
+
+- Plone 6.2 only: switched to PEP 420 native namespace packages and dropped
+  support for Python 3.10, based on the work started by @laulaz on `plone6.1`.
+  [laulaz, chris-adam]
+
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [chris-adam]
 
 
 1.0b3 (2011-05-11)
