@@ -15,7 +15,6 @@ import time
 import unittest
 import zope.component.testing
 
-
 # Views used to test session behavior
 
 

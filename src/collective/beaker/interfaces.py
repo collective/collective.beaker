@@ -2,7 +2,6 @@ from zope import schema
 from zope.interface import Interface
 from zope.interface.common.mapping import IMapping
 
-
 # Key in request.environ used to store the beaker session
 ENVIRON_KEY = "beaker.session"
 

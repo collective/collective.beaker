@@ -7,7 +7,6 @@ from collective.beaker.interfaces import ISessionConfig
 from zope.component.zcml import handler
 from zope.interface import Interface
 
-
 # Default session options - copied from beaker.middleware
 defaultSessionConfig = dict(
     invalidate_corrupt=True,

@@ -1,9 +1,13 @@
 <configure
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser"
-    package="collective.beaker">
+    package="collective.beaker"
+    >
 
-  <include package="collective.beaker" file="configure.zcml" />
+  <include
+      package="collective.beaker"
+      file="configure.zcml"
+      />
 
   <browser:view
       name="session-test"

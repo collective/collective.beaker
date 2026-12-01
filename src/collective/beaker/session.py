@@ -48,7 +48,7 @@ def closeSession(request):
                     key = cookieObj.key
                     value = session.cookie.value_encode(cookieObj.value)[1]
 
-                    args = dict([(k, v) for k, v in cookieObj.items() if v])
+                    args = {k: v for k, v in cookieObj.items() if v}
                     args.setdefault("path", session.path)
 
                     if args.get("httponly"):

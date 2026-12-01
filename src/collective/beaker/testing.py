@@ -12,7 +12,7 @@ import collective.beaker
 import datetime
 
 
-class BeakerConfigLayer(object):
+class BeakerConfigLayer:
     """This layer sets up beaker configuration as if it had been present
     in zope.conf. The configuration data is held in self.zconfigData
     """
@@ -64,32 +64,32 @@ class TestSession(dict):
     def __getitem__(self, key):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).__getitem__(key)
+        return super().__getitem__(key)
 
     def __contains__(self, key):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).__contains__(key)
+        return super().__contains__(key)
 
     def get(self, key, default=None):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).get(key, default)
+        return super().get(key, default)
 
     def __setitem__(self, key, value):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        super(TestSession, self).__setitem__(key, value)
+        super().__setitem__(key, value)
 
     def setdefault(self, key, value):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        return super(TestSession, self).setdefault(key, value)
+        return super().setdefault(key, value)
 
     def __delitem__(self, key):
         self._accessed = True
         self.last_accessed = datetime.datetime.now()
-        super(TestSession, self).__delitem__(key)
+        super().__delitem__(key)
 
 
 @implementer(ISession)
