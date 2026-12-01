@@ -2,7 +2,7 @@ from setuptools import find_namespace_packages
 from setuptools import setup
 
 
-version = "1.0b4.dev0"
+version = "2.0.0.dev0"
 
 setup(
     name="collective.beaker",

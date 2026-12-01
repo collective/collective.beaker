@@ -1,7 +1,7 @@
 Changelog for collective.beaker
 ===============================
 
-1.0b4 (unreleased)
+2.0.0 (unreleased)
 ------------------
 
 - Try to avoid an error when connection with external backend is broken (e.g. memcached)
@@ -25,9 +25,9 @@ Changelog for collective.beaker
 - Add Plone 6 / Python 3 compatibility, drop Plone 4 & 5 / Python 2.
   [laulaz]
 
-- Switched to PEP 420 native namespace packages. [chris-adam]
-- Dropped support for Python 3.10.
-  [chris-adam]
+- Plone 6.2 only: switched to PEP 420 native namespace packages and dropped
+  support for Python 3.10, based on the work started by @laulaz on `plone6.1`.
+  [laulaz, chris-adam]
 
 
 1.0b3 (2011-05-11)
