@@ -1,7 +1,5 @@
-.. image:: https://github.com/collective/collective.beaker/actions/workflows/main.yml/badge.svg
-    :target: https://github.com/collective/collective.beaker/actions/workflows/main.yml
-.. image:: https://coveralls.io/repos/github/collective/collective.beaker/badge.svg
-    :target: https://coveralls.io/github/collective/collective.beaker
+.. image:: https://github.com/collective/collective.beaker/actions/workflows/meta.yml/badge.svg?branch=master
+    :target: https://github.com/collective/collective.beaker/actions/workflows/meta.yml
 
 collective.beaker - Beaker integration for Zope 2 and Plone.
 ============================================================

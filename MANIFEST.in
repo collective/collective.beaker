@@ -1,3 +1,6 @@
-graft src
-include *rst *txt
+graft src/collective
+include *.cfg *.rst *.in Makefile requirements-*.txt
+exclude .coveragerc
+exclude .installed.cfg
+exclude .mr.developer.cfg
 global-exclude *.pyc

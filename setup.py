@@ -1,7 +1,6 @@
 from setuptools import find_namespace_packages
 from setuptools import setup
 
-
 version = "2.0.0.dev0"
 
 setup(
@@ -10,6 +9,7 @@ setup(
     description="Beaker integration for Zope and Plone",
     long_description=(open("README.rst").read() + "\n" + open("CHANGES.rst").read()),
     classifiers=[
+        "Development Status :: 5 - Production/Stable",
         "Environment :: Web Environment",
         "Framework :: Plone",
         "Framework :: Plone :: Addon",
@@ -20,6 +20,7 @@ setup(
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
         "Topic :: Software Development :: Libraries :: Python Modules",
     ],
     keywords="beaker zope plone caching sessions",

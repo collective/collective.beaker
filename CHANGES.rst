@@ -29,6 +29,9 @@ Changelog for collective.beaker
   support for Python 3.10, based on the work started by @laulaz on `plone6.1`.
   [laulaz, chris-adam]
 
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [chris-adam]
+
 
 1.0b3 (2011-05-11)
 ------------------
