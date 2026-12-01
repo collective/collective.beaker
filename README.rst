@@ -31,6 +31,12 @@ You can also install it using the ``eggs`` line in buildout.cfg, e.g.::
         ...
         collective.beaker
 
+Versions
+--------
+
+- Version 2.x is for Plone 6+ only
+- Version 1.x is for Plone 4/5
+
 Configuring Beaker
 ------------------
 
