@@ -26,6 +26,8 @@ Changelog for collective.beaker
   [laulaz]
 
 - Switched to PEP 420 native namespace packages. [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
 
 
 1.0b3 (2011-05-11)
