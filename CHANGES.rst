@@ -1,7 +1,7 @@
 Changelog for collective.beaker
 ===============================
 
-2.0.0 (unreleased)
+2.0.0 (2026-12-01)
 ------------------
 
 - Try to avoid an error when connection with external backend is broken (e.g. memcached)
