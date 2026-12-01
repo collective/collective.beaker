@@ -34,16 +34,17 @@ setup(
     zip_safe=False,
     python_requires=">=3.11",
     install_requires=[
-        "setuptools",
         "Beaker",
-        "zope.interface",
+        "Zope",
         "zope.component",
-        "Zope2",
+        "zope.interface",
         "zope.publisher",
+        "zope.schema",
     ],
     extras_require={
         "test": [
             "plone.app.testing",
+            "plone.testing",
         ],
     },
     entry_points="""
